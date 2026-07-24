@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Caveat:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* === Davel color palette — Gen Z Pink Edition ✧ === */
+  --color-davel-pink: #FFB6D9;
+  --color-davel-pink-hot: #FF69B4;
+  --color-davel-peach: #FFCBA4;
+  --color-davel-cream: #FFF0F5;
+  --color-davel-white: #FFFFFF;
+  --color-davel-lavender: #DBC5FF;
+  --color-davel-rose: #FF4F94;
+  --color-davel-coral: #FF8FA3;
+  --color-davel-mint: #C1FFE0;
+  --color-davel-sky: #B8E0FF;
+
+  /* Text colors (readable on pastel backgrounds) */
+  --color-davel-ink: #3D2B3D;
+  --color-davel-ink-soft: #6B5468;
+
+  /* === Typography (PRD S10.2) === */
+  --font-display: 'Quicksand', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-handwritten: 'Caveat', cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-davel-ink);
+  background-color: var(--color-davel-cream);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-handwritten {
+  font-family: var(--font-handwritten);
+}
+
+/* Minimum tap target + readable body size on mobile, per S14 Accessibility */
+button, a[role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ====== Gen Z Animated BG ====== */
+.bg-genz-pink {
+  background: linear-gradient(-45deg, #FFB6D9, #FF69B4, #DBC5FF, #FFCBA4, #FF8FA3);
+  background-size: 400% 400%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes float-up-down {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes sparkle-pop {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+.animate-wiggle {
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float-up-down 3s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle-pop 1.5s ease-in-out infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-davel-rose);
+  border-radius: 999px;
+}
